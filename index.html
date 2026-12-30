@@ -431,12 +431,28 @@
                         <input type="file" id="pan_photo" accept="image/*" class="hidden" onchange="previewImage(this, 'photo_preview')">
                         <img id="photo_preview" class="h-16 w-16 object-cover mx-auto mt-3 rounded-xl hidden border shadow-sm">
                     </div>
-                    <div class="border-2 border-dashed border-slate-200 rounded-2xl p-4 text-center cursor-pointer hover:bg-blue-50/50 hover:border-blue-400 transition" onclick="document.getElementById('pan_signature').click()">
-                        <i class="fas fa-pen-nib text-slate-400 mb-2 text-lg"></i>
-                        <p class="text-xs font-bold text-slate-600">Select Signature</p>
-                        <input type="file" id="pan_signature" accept="image/*" class="hidden" onchange="previewImage(this, 'sig_preview')">
-                        <img id="sig_preview" class="h-10 w-auto object-contain mx-auto mt-3 hidden border rounded-lg p-1 bg-white">
-                    </div>
+                    <div class="border-2 border-dashed border-slate-200 rounded-2xl p-4 text-center hover:bg-blue-50/50 hover:border-blue-400 transition">
+    <div class="cursor-pointer" onclick="document.getElementById('pan_signature').click()">
+        <i class="fas fa-pen-nib text-slate-400 mb-2 text-lg"></i>
+        <p class="text-xs font-bold text-slate-600">Select Signature</p>
+        <p class="text-[10px] text-slate-400 mt-0.5">Auto-removes background &amp; turns black</p>
+        <input type="file" id="pan_signature" accept="image/*" class="hidden" onchange="handleSignatureUpload(this)">
+    </div>
+
+    <!-- Checkerboard preview so you can verify transparency -->
+    <div id="sig_preview_wrap" class="hidden mt-3 p-2 rounded-lg border border-slate-200" style="background: repeating-conic-gradient(#e2e8f0 0% 25%, #ffffff 0% 50%) 50% / 12px 12px;">
+        <img id="sig_preview" class="h-10 w-auto object-contain mx-auto">
+    </div>
+
+    <!-- Darkness slider (only appears after upload) -->
+    <div id="sig_controls" class="hidden mt-2 text-left">
+        <label class="text-[10px] font-bold text-slate-500 uppercase flex justify-between">
+            <span>Ink Darkness</span>
+            <span id="sig_thresh_val">160</span>
+        </label>
+        <input type="range" id="sig_threshold" min="80" max="230" value="160" class="w-full accent-slate-900 cursor-pointer" oninput="reprocessSignature()">
+    </div>
+</div>
                 </div>
 
                 <button type="submit" id="generateBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-md flex justify-center items-center gap-2 text-sm tracking-wide transition active:scale-[0.98]">
@@ -645,7 +661,72 @@
                 reader.readAsDataURL(input.files[0]);
             }
         }
+let rawSignatureImg = null;
 
+function handleSignatureUpload(input) {
+    if (!input.files || !input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+            rawSignatureImg = img;
+            document.getElementById('sig_preview_wrap').classList.remove('hidden');
+            document.getElementById('sig_controls').classList.remove('hidden');
+            reprocessSignature();
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(input.files[0]);
+}
+
+function reprocessSignature() {
+    if (!rawSignatureImg) return;
+
+    const threshold = parseInt(document.getElementById('sig_threshold').value, 10);
+    document.getElementById('sig_thresh_val').innerText = threshold;
+
+    // Limit max width to 1000px for instant processing & small PDF size
+    const maxW = 1000;
+    const scale = rawSignatureImg.width > maxW ? maxW / rawSignatureImg.width : 1;
+    const w = Math.round(rawSignatureImg.width * scale);
+    const h = Math.round(rawSignatureImg.height * scale);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(rawSignatureImg, 0, 0, w, h);
+
+    const imageData = ctx.getImageData(0, 0, w, h);
+    const data = imageData.data;
+
+    for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+
+        // Standard luminance formula (handles blue/black/red ink on white paper)
+        const brightness = 0.299 * r + 0.587 * g + 0.114 * b;
+
+        if (brightness >= threshold) {
+            // Erase background completely (transparent)
+            data[i + 3] = 0;
+        } else {
+            // Force signature ink to pure dark black
+            data[i] = 0;
+            data[i + 1] = 0;
+            data[i + 2] = 0;
+            // Full opacity for crisp strokes, slight fade only near threshold edge
+            data[i + 3] = brightness < threshold - 25 ? 255 : Math.round(((threshold - brightness) / 25) * 255);
+        }
+    }
+
+    ctx.putImageData(imageData, 0, 0);
+
+    // Save clean transparent PNG directly into the preview <img> used by jsPDF
+    const preview = document.getElementById('sig_preview');
+    preview.src = canvas.toDataURL('image/png');
+}
         // Auth & Wallet
         async function handleLogin(e) {
             e.preventDefault();
