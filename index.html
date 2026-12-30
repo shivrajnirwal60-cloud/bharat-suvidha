@@ -1,720 +1,919 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bharat Suvidha — Premium Retailer Portal</title>
-  
-  <!-- Preconnect for speed -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-  
-  <style>
-    :root {
-      --primary: #1e40af;
-      --primary-dark: #1e3a8a;
-      --accent: #0f766e;
-      --surface: rgba(255, 255, 255, 0.72);
-      --border: rgba(255, 255, 255, 0.45);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Suvidha — Premium Retailer Portal</title>
 
-    * { box-sizing: border-box; }
-    
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: linear-gradient(145deg, #e8f0fe 0%, #d6e4f5 40%, #c5d8f0 100%);
-      min-height: 100vh;
-      color: #0f172a;
-      -webkit-font-smoothing: antialiased;
-    }
+    <!-- Speed: Preconnect to CDNs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://www.gstatic.com">
 
-    .matte-glass {
-      background: var(--surface);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--border);
-      box-shadow: 
-        0 4px 24px -4px rgba(15, 23, 42, 0.08),
-        0 1px 3px rgba(15, 23, 42, 0.04);
-    }
+    <!-- Classy Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
-    .service-card {
-      background: rgba(255, 255, 255, 0.85);
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-    }
+    <!-- Tailwind & Deferred Heavy Scripts for Instant Page Load -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 
-    .service-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.12);
-      border-color: #93c5fd;
-      background: #ffffff;
-    }
+    <style>
+        :root {
+            --bg-base: #eef2f9;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.9);
+            --glass-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
 
-    .form-input {
-      width: 100%;
-      padding: 0.7rem 1rem;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.75rem;
-      outline: none;
-      transition: all 0.2s ease;
-      background: #ffffff;
-      font-size: 0.925rem;
-    }
+        * { box-sizing: border-box; }
 
-    .form-input:focus {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
-    }
+        body {
+            background:
+                radial-gradient(at 10% 10%, rgba(59, 130, 246, 0.14) 0px, transparent 50%),
+                radial-gradient(at 90% 15%, rgba(139, 92, 246, 0.12) 0px, transparent 45%),
+                radial-gradient(at 50% 90%, rgba(16, 185, 129, 0.10) 0px, transparent 50%),
+                var(--bg-base);
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+        }
 
-    .form-label {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #64748b;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.35rem;
-    }
+        .font-mono-num { font-family: 'JetBrains Mono', monospace; }
 
-    .modal-container {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(15, 23, 42, 0.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      backdrop-filter: blur(8px);
-    }
+        /* --- PREMIUM MATTE GLASS --- */
+        .matte-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
 
-    .loader {
-      width: 18px;
-      height: 18px;
-      border: 2.5px solid rgba(255,255,255,0.3);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
+        .service-card {
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            will-change: transform;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.12);
+            background: rgba(255, 255, 255, 0.98);
+            border-color: rgba(59, 130, 246, 0.35);
+        }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-up { animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        /* Hero Cards */
+        .hero-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+            will-change: transform;
+        }
+        .hero-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 45px -12px rgba(15, 23, 42, 0.28);
+        }
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, rgba(255,255,255,0.18) 0%, transparent 45%);
+            pointer-events: none;
+        }
 
-    /* Premium button base */
-    .btn-premium {
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .btn-premium:active { transform: scale(0.97); }
+        /* Form Inputs */
+        .form-input {
+            width: 100%;
+            padding: 0.7rem 0.95rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.75rem;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .form-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+            background: #ffffff;
+        }
+        .form-label {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #475569;
+            text-transform: uppercase;
+            margin-bottom: 0.35rem;
+        }
 
-    #dashboard { display: none; }
-  </style>
+        /* GPU-Accelerated Ticker (Replaces slow <marquee>) */
+        .ticker-wrap {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+            mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+        }
+        .ticker-track {
+            display: inline-block;
+            animation: tickerMove 28s linear infinite;
+            will-change: transform;
+        }
+        .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+        @keyframes tickerMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Smooth Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-fade-up { animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        /* Modals */
+        #dashboard { display: none; }
+        .modal-container {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        /* Custom Scrollbar inside modals */
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+        /* Loader */
+        .loader {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-top-color: #fff;
+            border-radius: 50%;
+            display: inline-block;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Toast Notification */
+        #toastContainer {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+        .toast {
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #fff;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+            animation: fadeUp 0.25s ease-out;
+        }
+        .toast-success { background: linear-gradient(135deg, #059669, #047857); }
+        .toast-error { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+        .toast-info { background: linear-gradient(135deg, #1e293b, #0f172a); }
+    </style>
 </head>
 <body>
 
-  <!-- LOGIN GATE -->
-  <div id="loginGate" class="fixed inset-0 z-[999] bg-slate-950/80 flex items-center justify-center p-4 backdrop-blur-md">
-    <div class="matte-glass rounded-[2rem] shadow-2xl w-full max-w-md overflow-hidden animate-fade-up">
-      <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 p-10 text-center text-white relative">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.25),transparent_50%)]"></div>
-        <div class="relative">
-          <div class="w-16 h-16 bg-white text-slate-900 rounded-2xl flex items-center justify-center mx-auto mb-5 text-2xl font-extrabold shadow-xl tracking-tighter">BS</div>
-          <h1 class="text-2xl font-extrabold tracking-tight">Bharat Suvidha</h1>
-          <p class="text-blue-200/80 text-xs mt-2 font-semibold tracking-[0.2em] uppercase">Authorized Retailer Access</p>
-        </div>
-      </div>
-      <div class="p-8">
-        <form onsubmit="handleLogin(event)" class="space-y-5">
-          <div>
-            <label class="form-label ml-1">User ID</label>
-            <input type="email" id="userid" required 
-                   class="form-input" placeholder="admin@bharat.com">
-          </div>
-          <div>
-            <label class="form-label ml-1">Password</label>
-            <input type="password" id="password" required 
-                   class="form-input" placeholder="••••••••">
-          </div>
-          <button type="submit" id="loginBtn" 
-                  class="btn-premium w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white font-semibold py-3.5 rounded-xl shadow-lg flex justify-center items-center gap-2.5">
-            Secure Login <i class="fas fa-arrow-right text-sm"></i>
-          </button>
-        </form>
-        <div id="loginError" class="mt-5 p-3.5 bg-red-50 text-red-600 text-center text-sm font-medium rounded-xl hidden border border-red-100"></div>
-      </div>
-    </div>
-  </div>
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
 
-  <!-- DASHBOARD -->
-  <div id="dashboard">
-    <!-- NAV -->
-    <nav class="matte-glass sticky top-0 z-50 border-b border-white/50">
-      <div class="max-w-6xl mx-auto px-5 py-3.5 flex justify-between items-center">
-        <div class="flex items-center gap-3.5">
-          <div class="w-10 h-10 bg-gradient-to-br from-red-600 to-red-700 text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-md">BS</div>
-          <div>
-            <h1 class="font-bold text-slate-900 text-[15px] leading-none tracking-tight">Bharat Suvidha</h1>
-            <p class="text-[10px] text-slate-500 font-semibold tracking-widest uppercase mt-0.5">Digital Seva Kendra</p>
-          </div>
+    <!-- LOGIN GATE -->
+    <div id="loginGate" class="fixed inset-0 z-[999] bg-slate-950/60 flex items-center justify-center p-4 backdrop-blur-md">
+        <div class="matte-glass rounded-[28px] w-full max-w-md overflow-hidden animate-fade-up border border-white/60">
+            <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 p-10 text-center text-white relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-36 h-36 bg-blue-500/20 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-amber-400/15 rounded-full blur-2xl"></div>
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-white/10 backdrop-blur-md border border-white/25 text-white rounded-2xl flex items-center justify-center mx-auto mb-5 text-2xl font-extrabold shadow-xl tracking-tight">
+                        BS
+                    </div>
+                    <h1 class="text-2xl font-extrabold tracking-tight">Bharat Suvidha</h1>
+                    <p class="text-blue-200/80 text-[11px] mt-2 font-semibold tracking-[0.22em] uppercase">Authorized Retailer Portal</p>
+                </div>
+            </div>
+            <div class="p-8 bg-white/60">
+                <form onsubmit="handleLogin(event)" class="space-y-5">
+                    <div>
+                        <label class="form-label ml-1">User ID</label>
+                        <input type="email" id="userid" required autocomplete="email" class="form-input py-3" placeholder="admin@bharat.com">
+                    </div>
+                    <div>
+                        <label class="form-label ml-1">Password</label>
+                        <input type="password" id="password" required autocomplete="current-password" class="form-input py-3" placeholder="••••••••">
+                    </div>
+                    <button type="submit" id="loginBtn" class="w-full bg-slate-900 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-slate-900/15 transition duration-200 transform active:scale-[0.98] flex justify-center items-center gap-2 text-sm tracking-wide">
+                        SECURE LOGIN <i class="fas fa-arrow-right text-xs"></i>
+                    </button>
+                </form>
+                <div id="loginError" class="mt-4 p-3 bg-red-50 text-red-700 text-center text-xs font-bold rounded-xl hidden border border-red-200"></div>
+            </div>
         </div>
-
-        <div class="flex items-center gap-3">
-          <div class="flex items-center bg-slate-900 text-white pl-3.5 pr-1.5 py-1.5 rounded-full shadow-lg">
-            <i class="fas fa-wallet text-amber-400 text-sm mr-2.5"></i>
-            <span id="walletBalance" class="font-mono font-semibold text-[15px] mr-3">₹ —</span>
-            <button onclick="addMoney()" 
-                    class="bg-emerald-500 hover:bg-emerald-400 text-white text-[10px] px-3 py-1.5 rounded-full font-bold uppercase tracking-wide transition">
-              + Add
-            </button>
-          </div>
-          <button onclick="logout()" 
-                  class="w-10 h-10 rounded-full bg-red-50 text-red-600 hover:bg-red-500 hover:text-white flex items-center justify-center transition border border-red-100">
-            <i class="fas fa-power-off text-sm"></i>
-          </button>
-        </div>
-      </div>
-    </nav>
-
-    <!-- LIVE BAR -->
-    <div class="bg-slate-900 text-white py-2 border-b-2 border-amber-400">
-      <div class="max-w-6xl mx-auto flex items-center px-5">
-        <span class="bg-emerald-500 px-2 py-0.5 rounded text-[10px] font-bold uppercase animate-pulse mr-3">Live</span>
-        <div class="text-sm font-medium text-slate-300 overflow-hidden whitespace-nowrap">
-          Instant PDF Generation • PAN Card • Vehicle RC • Farmer ID • ₹10 per print • 24/7 Support
-        </div>
-      </div>
     </div>
 
-    <main class="max-w-6xl mx-auto px-5 py-10 pb-28">
-      <!-- Operator Badge -->
-      <div class="flex justify-center mb-10">
-        <div class="matte-glass px-6 py-2 rounded-full flex items-center gap-2.5">
-          <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
-          <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-widest">Operator</span>
-          <span id="welcomeUser" class="font-semibold text-slate-800 text-sm">—</span>
-        </div>
-      </div>
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboard">
 
-      <!-- PRIMARY ACTIONS -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-        <button onclick="openPanForm()" 
-                class="group relative overflow-hidden bg-gradient-to-br from-blue-600 to-blue-800 text-white p-7 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition duration-300 text-left">
-          <div class="absolute right-0 top-0 w-32 h-32 bg-white/10 rounded-full -mr-8 -mt-8 blur-2xl group-hover:bg-white/20 transition"></div>
-          <div class="relative z-10">
-            <h3 class="text-xl font-bold mb-1 tracking-tight">Print PAN Card</h3>
-            <p class="text-blue-100/90 text-xs font-medium bg-blue-950/40 inline-block px-2.5 py-1 rounded-md">Form 49A • Instant</p>
-          </div>
-          <i class="fas fa-id-card text-4xl text-white/80 absolute bottom-5 right-5 group-hover:scale-110 transition duration-300"></i>
-        </button>
+        <!-- Sticky Matte Glass Navbar -->
+        <nav class="matte-glass sticky top-0 z-50 border-b border-white/60">
+            <div class="max-w-7xl mx-auto px-5 py-3.5 flex justify-between items-center gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 bg-gradient-to-br from-slate-900 to-blue-900 text-white rounded-xl flex items-center justify-center font-extrabold text-base shadow-md tracking-tight">
+                        BS
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold text-slate-900 text-base leading-none tracking-tight">Bharat Suvidha</h1>
+                        <p class="text-[10px] text-slate-500 font-bold tracking-[0.18em] uppercase mt-1">Digital Seva Kendra</p>
+                    </div>
+                </div>
 
-        <button onclick="openRcForm()" 
-                class="group relative overflow-hidden bg-gradient-to-br from-violet-600 to-violet-800 text-white p-7 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition duration-300 text-left">
-          <div class="relative z-10">
-            <h3 class="text-xl font-bold mb-1 tracking-tight">Vehicle RC Print</h3>
-            <p class="text-violet-100/90 text-xs font-medium bg-violet-950/40 inline-block px-2.5 py-1 rounded-md">Generate PDF • ₹10</p>
-          </div>
-          <i class="fas fa-car text-4xl text-white/80 absolute bottom-5 right-5 group-hover:scale-110 transition duration-300"></i>
-        </button>
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center bg-slate-900 text-white pl-3.5 pr-1.5 py-1.5 rounded-full shadow-lg shadow-slate-900/10 border border-slate-700/80">
+                        <i class="fas fa-wallet text-amber-400 text-xs mr-2.5"></i>
+                        <span id="walletBalance" class="font-mono-num font-bold text-sm sm:text-base mr-3 tracking-tight">₹ ...</span>
+                        <button onclick="addMoney()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[10px] px-3 py-1.5 rounded-full font-extrabold uppercase tracking-wide transition active:scale-95">
+                            + Add
+                        </button>
+                    </div>
+                    <button onclick="logout()" title="Logout" class="w-10 h-10 rounded-full bg-white/80 text-slate-600 hover:bg-red-50 hover:text-red-600 flex items-center justify-center transition border border-slate-200/80 shadow-sm">
+                        <i class="fas fa-power-off text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
 
-        <button onclick="openFarmerForm()" 
-                class="group relative overflow-hidden bg-gradient-to-br from-emerald-600 to-emerald-800 text-white p-7 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition duration-300 text-left">
-          <div class="relative z-10">
-            <h3 class="text-xl font-bold mb-1 tracking-tight">Make Farmer ID</h3>
-            <p class="text-emerald-100/90 text-xs font-medium bg-emerald-950/40 inline-block px-2.5 py-1 rounded-md">Generate PDF • ₹10</p>
-          </div>
-          <i class="fas fa-tractor text-4xl text-white/80 absolute bottom-5 right-5 group-hover:scale-110 transition duration-300"></i>
-        </button>
-      </div>
+        <!-- Hardware-Accelerated Live Ticker -->
+        <div class="bg-slate-900/95 text-slate-200 py-2 border-b border-amber-400/40 relative z-40">
+            <div class="max-w-7xl mx-auto flex items-center px-5 gap-3">
+                <span class="shrink-0 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
+                </span>
+                <div class="ticker-wrap text-xs font-medium tracking-wide">
+                    <div class="ticker-track">
+                        <span class="mr-12">Instant PDF Generation Active: <strong class="text-white">PAN Card</strong>, <strong class="text-white">Vehicle RC</strong> &amp; <strong class="text-white">Farmer ID</strong></span>
+                        <span class="mr-12 text-amber-300">Flat ₹10 Per Print</span>
+                        <span class="mr-12">24/7 Retailer Support Available</span>
+                        <span class="mr-12">Instant PDF Generation Active: <strong class="text-white">PAN Card</strong>, <strong class="text-white">Vehicle RC</strong> &amp; <strong class="text-white">Farmer ID</strong></span>
+                        <span class="mr-12 text-amber-300">Flat ₹10 Per Print</span>
+                        <span class="mr-12">24/7 Retailer Support Available</span>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-      <!-- QUICK ACCESS -->
-      <div class="matte-glass rounded-3xl p-7 shadow-xl">
-        <div class="flex items-center justify-between mb-7 pb-4 border-b border-slate-200/80">
-          <h2 class="text-lg font-bold text-slate-800 flex items-center gap-3">
-            <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center">
-              <i class="fas fa-th text-sm"></i>
-            </span>
-            Quick Access
-          </h2>
-        </div>
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-          <div onclick="openRcForm()" class="service-card p-4 rounded-2xl flex flex-col items-center justify-center text-center h-36">
-            <div class="absolute top-2.5 right-2.5 bg-violet-600 text-white text-[9px] font-bold px-2 py-0.5 rounded">NEW</div>
-            <i class="fas fa-car text-violet-600 text-2xl mb-2.5"></i>
-            <h4 class="text-sm font-bold text-violet-900">RC Print</h4>
-          </div>
-          <div onclick="openFarmerForm()" class="service-card p-4 rounded-2xl flex flex-col items-center justify-center text-center h-36">
-            <div class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded">NEW</div>
-            <i class="fas fa-leaf text-emerald-600 text-2xl mb-2.5"></i>
-            <h4 class="text-sm font-bold text-emerald-900">Farmer ID</h4>
-          </div>
-          <div class="service-card p-4 rounded-2xl flex flex-col items-center justify-center text-center h-36 opacity-60 cursor-default">
-            <i class="fas fa-search text-slate-400 text-xl mb-2.5"></i>
-            <h4 class="text-sm font-semibold text-slate-600">Find PAN</h4>
-          </div>
-          <div class="service-card p-4 rounded-2xl flex flex-col items-center justify-center text-center h-36 opacity-60 cursor-default">
-            <i class="fas fa-check-circle text-slate-400 text-xl mb-2.5"></i>
-            <h4 class="text-sm font-semibold text-slate-600">PAN Verify</h4>
-          </div>
-          <div class="service-card p-4 rounded-2xl flex flex-col items-center justify-center text-center h-36 opacity-60 cursor-default">
-            <i class="fas fa-university text-slate-400 text-xl mb-2.5"></i>
-            <h4 class="text-sm font-semibold text-slate-600">Bank Verify</h4>
-          </div>
-          <div class="service-card p-4 rounded-2xl flex flex-col items-center justify-center text-center h-36 opacity-60 cursor-default">
-            <i class="fas fa-id-badge text-slate-400 text-xl mb-2.5"></i>
-            <h4 class="text-sm font-semibold text-slate-600">DL Verify</h4>
-          </div>
-        </div>
-      </div>
-    </main>
+        <main class="max-w-7xl mx-auto px-5 py-10 pb-24">
 
-    <footer class="bg-slate-950 text-slate-500 py-10 text-center text-xs">
-      <p>© 2025 Bharat Suvidha Kendra. All Rights Reserved.</p>
-    </footer>
-  </div>
+            <!-- Welcome Pill -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-blue-700 mb-1.5">Retailer Workspace</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Instant Print Studio</h2>
+                </div>
+                <div class="matte-glass px-4 py-2 rounded-full inline-flex items-center gap-2.5 w-fit">
+                    <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                    <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Operator</span>
+                    <span id="welcomeUser" class="font-bold text-slate-800 text-xs">Loading...</span>
+                </div>
+            </div>
 
-  <!-- PAN MODAL -->
-  <div id="panFormModal" class="modal-container">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto animate-fade-up">
-      <div class="bg-gradient-to-r from-blue-700 to-blue-800 p-5 text-white flex justify-between items-center sticky top-0 z-10">
-        <div>
-          <h3 class="text-lg font-bold flex items-center gap-2"><i class="fas fa-id-card"></i> Print PAN Card</h3>
-          <p class="text-blue-200 text-xs mt-0.5">Auto-filling template • Fee ₹10</p>
-        </div>
-        <button onclick="closeModal('panFormModal')" class="bg-white/20 hover:bg-white/30 rounded-full w-8 h-8 flex items-center justify-center transition">✕</button>
-      </div>
-      <form id="newPanForm" onsubmit="handlePanSubmit(event)" class="p-7 space-y-5">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div>
-            <label class="form-label">PAN Number</label>
-            <input type="text" id="pan_number" required pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}" 
-                   class="form-input uppercase font-mono" placeholder="ABCDE1234F">
-          </div>
-          <div>
-            <label class="form-label">Date of Birth</label>
-            <input type="date" id="pan_dob" required class="form-input">
-          </div>
-          <div class="md:col-span-2">
-            <label class="form-label">Full Name</label>
-            <input type="text" id="pan_name" required class="form-input uppercase" placeholder="RAJESH KUMAR">
-          </div>
-          <div class="md:col-span-2">
-            <label class="form-label">Father's Name</label>
-            <input type="text" id="pan_fname" required class="form-input uppercase" placeholder="SURESH KUMAR">
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-100">
-          <div class="border-2 border-dashed border-slate-200 rounded-xl p-4 text-center cursor-pointer hover:bg-blue-50/50 transition group" 
-               onclick="document.getElementById('pan_photo').click()">
-            <i class="fas fa-camera text-slate-400 mb-2 group-hover:text-blue-500"></i>
-            <p class="text-xs font-semibold text-slate-600 group-hover:text-blue-600">Select Photo</p>
-            <input type="file" id="pan_photo" accept="image/*" class="hidden" onchange="previewImage(this, 'photo_preview')">
-            <img id="photo_preview" class="h-16 w-16 object-cover mx-auto mt-2 rounded-lg hidden border shadow-sm">
-          </div>
-          <div class="border-2 border-dashed border-slate-200 rounded-xl p-4 text-center cursor-pointer hover:bg-blue-50/50 transition group" 
-               onclick="document.getElementById('pan_signature').click()">
-            <i class="fas fa-pen-nib text-slate-400 mb-2 group-hover:text-blue-500"></i>
-            <p class="text-xs font-semibold text-slate-600 group-hover:text-blue-600">Select Signature</p>
-            <input type="file" id="pan_signature" accept="image/*" class="hidden" onchange="previewImage(this, 'sig_preview')">
-            <img id="sig_preview" class="h-8 w-auto object-contain mx-auto mt-2 hidden border shadow-sm">
-          </div>
-        </div>
-        <button type="submit" id="generateBtn" 
-                class="btn-premium w-full bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-semibold py-3.5 rounded-xl shadow-lg flex justify-center items-center gap-2.5 mt-2">
-          <i class="fas fa-print"></i> Confirm & Print (₹10)
-        </button>
-      </form>
+            <!-- Primary Hero Service Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+
+                <button onclick="openPanForm()" class="hero-card relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 text-white p-7 rounded-3xl shadow-xl text-left w-full">
+                    <div class="relative z-10 flex flex-col h-full justify-between min-h-[128px]">
+                        <div class="flex items-start justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-widest bg-white/15 backdrop-blur-sm border border-white/20 px-2.5 py-1 rounded-full">Form 49A • ₹10</span>
+                            <i class="fas fa-print text-2xl text-white/80"></i>
+                        </div>
+                        <div class="mt-6">
+                            <h3 class="text-xl font-extrabold tracking-tight">Print PAN Card</h3>
+                            <p class="text-blue-200/85 text-xs font-medium mt-1">Auto-filled A4 printable PDF</p>
+                        </div>
+                    </div>
+                </button>
+
+                <button onclick="openRcForm()" class="hero-card relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-900 to-purple-700 text-white p-7 rounded-3xl shadow-xl text-left w-full">
+                    <div class="relative z-10 flex flex-col h-full justify-between min-h-[128px]">
+                        <div class="flex items-start justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-widest bg-white/15 backdrop-blur-sm border border-white/20 px-2.5 py-1 rounded-full">Instant PDF • ₹10</span>
+                            <i class="fas fa-car text-2xl text-white/80"></i>
+                        </div>
+                        <div class="mt-6">
+                            <h3 class="text-xl font-extrabold tracking-tight">Vehicle RC Print</h3>
+                            <p class="text-purple-200/85 text-xs font-medium mt-1">Front &amp; back smart card layout</p>
+                        </div>
+                    </div>
+                </button>
+
+                <button onclick="openFarmerForm()" class="hero-card relative overflow-hidden bg-gradient-to-br from-slate-900 via-emerald-900 to-emerald-700 text-white p-7 rounded-3xl shadow-xl text-left w-full">
+                    <div class="relative z-10 flex flex-col h-full justify-between min-h-[128px]">
+                        <div class="flex items-start justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-widest bg-white/15 backdrop-blur-sm border border-white/20 px-2.5 py-1 rounded-full">Bilingual • ₹10</span>
+                            <i class="fas fa-tractor text-2xl text-white/80"></i>
+                        </div>
+                        <div class="mt-6">
+                            <h3 class="text-xl font-extrabold tracking-tight">Make Farmer ID</h3>
+                            <p class="text-emerald-200/85 text-xs font-medium mt-1">Marathi &amp; English photo card</p>
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Quick Access Grid -->
+            <div class="matte-glass rounded-[28px] p-7 sm:p-8">
+                <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200/70">
+                    <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-3 tracking-tight">
+                        <span class="w-9 h-9 bg-slate-900 text-white rounded-xl flex items-center justify-center text-sm shadow-sm">
+                            <i class="fas fa-layer-group"></i>
+                        </span>
+                        Quick Access Services
+                    </h3>
+                    <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider hidden sm:inline">Click to launch</span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <div onclick="openRcForm()" class="service-card p-5 rounded-2xl flex flex-col items-center justify-center text-center h-36 group">
+                        <span class="absolute top-2.5 right-2.5 bg-purple-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full tracking-wider">NEW</span>
+                        <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i class="fas fa-car text-xl"></i>
+                        </div>
+                        <h4 class="text-xs font-bold text-slate-800">RC Print</h4>
+                    </div>
+
+                    <div onclick="openFarmerForm()" class="service-card p-5 rounded-2xl flex flex-col items-center justify-center text-center h-36 group">
+                        <span class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full tracking-wider">NEW</span>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i class="fas fa-leaf text-xl"></i>
+                        </div>
+                        <h4 class="text-xs font-bold text-slate-800">Farmer ID</h4>
+                    </div>
+
+                    <div class="service-card p-5 rounded-2xl flex flex-col items-center justify-center text-center h-36 opacity-80">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mb-3">
+                            <i class="fas fa-search text-lg"></i>
+                        </div>
+                        <h4 class="text-xs font-bold text-slate-700">Find PAN</h4>
+                    </div>
+
+                    <div class="service-card p-5 rounded-2xl flex flex-col items-center justify-center text-center h-36 opacity-80">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mb-3">
+                            <i class="fas fa-check-circle text-lg"></i>
+                        </div>
+                        <h4 class="text-xs font-bold text-slate-700">PAN Verify</h4>
+                    </div>
+
+                    <div class="service-card p-5 rounded-2xl flex flex-col items-center justify-center text-center h-36 opacity-80">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mb-3">
+                            <i class="fas fa-university text-lg"></i>
+                        </div>
+                        <h4 class="text-xs font-bold text-slate-700">Bank Verify</h4>
+                    </div>
+
+                    <div class="service-card p-5 rounded-2xl flex flex-col items-center justify-center text-center h-36 opacity-80">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mb-3">
+                            <i class="fas fa-id-badge text-lg"></i>
+                        </div>
+                        <h4 class="text-xs font-bold text-slate-700">DL Verify</h4>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="border-t border-slate-200/70 bg-white/40 backdrop-blur-sm py-8 text-center text-xs text-slate-500 font-medium">
+            <p>&copy; 2026 Bharat Suvidha Kendra. All Rights Reserved.</p>
+        </footer>
     </div>
-  </div>
 
-  <!-- RC MODAL -->
-  <div id="rcFormModal" class="modal-container">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto animate-fade-up">
-      <div class="bg-gradient-to-r from-violet-600 to-violet-800 p-5 text-white flex justify-between items-center sticky top-0 z-10">
-        <h3 class="text-lg font-bold flex items-center gap-2"><i class="fas fa-car"></i> Vehicle RC Details</h3>
-        <button onclick="closeModal('rcFormModal')" class="bg-white/20 hover:bg-white/30 rounded-full w-8 h-8 flex items-center justify-center transition">✕</button>
-      </div>
-      <form id="rcForm" onsubmit="handleRcSubmit(event)" class="p-7 grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div class="space-y-4">
-          <h4 class="text-xs font-bold text-violet-700 border-b border-violet-100 pb-2 mb-3 uppercase tracking-wider">Front Card Details</h4>
-          <div><label class="form-label">Regn. No</label><input type="text" id="rc_regn_no" required class="form-input uppercase"></div>
-          <div><label class="form-label">Date of Regn.</label><input type="date" id="rc_regn_date" required class="form-input"></div>
-          <div><label class="form-label">Regn. Validity</label><input type="date" id="rc_regn_validity" required class="form-input"></div>
-          <div><label class="form-label">Chassis Number</label><input type="text" id="rc_chassis" required class="form-input uppercase"></div>
-          <div><label class="form-label">Engine Number</label><input type="text" id="rc_engine" required class="form-input uppercase"></div>
-          <div><label class="form-label">Owner Name</label><input type="text" id="rc_owner" required class="form-input uppercase"></div>
-          <div><label class="form-label">Address</label><textarea id="rc_address" required rows="2" class="form-input uppercase"></textarea></div>
+    <!-- PAN MODAL -->
+    <div id="panFormModal" class="modal-container" onclick="if(event.target===this) closeModal('panFormModal')">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto custom-scroll animate-fade-up border border-slate-100">
+            <div class="bg-gradient-to-r from-slate-900 to-blue-900 p-6 text-white flex justify-between items-center sticky top-0 z-10">
+                <div>
+                    <h3 class="text-lg font-extrabold flex items-center gap-2.5"><i class="fas fa-print"></i> Print PAN Card</h3>
+                    <p class="text-blue-200 text-xs mt-0.5">Auto-filling template &bull; Fee: ₹10</p>
+                </div>
+                <button onclick="closeModal('panFormModal')" class="bg-white/15 hover:bg-white/25 rounded-full w-9 h-9 flex items-center justify-center transition text-sm">✕</button>
+            </div>
+
+            <form id="newPanForm" onsubmit="handlePanSubmit(event)" class="p-7 space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="form-label">PAN Number</label>
+                        <input type="text" id="pan_number" required pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}" class="form-input uppercase font-mono-num" placeholder="ABCDE1234F">
+                    </div>
+                    <div>
+                        <label class="form-label">Date of Birth</label>
+                        <input type="date" id="pan_dob" required class="form-input">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="pan_name" required class="form-input uppercase" placeholder="RAJESH KUMAR">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="form-label">Father's Name</label>
+                        <input type="text" id="pan_fname" required class="form-input uppercase" placeholder="SURESH KUMAR">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+                    <div class="border-2 border-dashed border-slate-200 rounded-2xl p-4 text-center cursor-pointer hover:bg-blue-50/50 hover:border-blue-400 transition group" onclick="document.getElementById('pan_photo').click()">
+                        <i class="fas fa-camera text-slate-400 mb-2 group-hover:text-blue-600 text-lg"></i>
+                        <p class="text-xs font-bold text-slate-600 group-hover:text-blue-700">Select Photo</p>
+                        <input type="file" id="pan_photo" accept="image/*" class="hidden" onchange="previewImage(this, 'photo_preview')">
+                        <img id="photo_preview" class="h-16 w-16 object-cover mx-auto mt-3 rounded-xl hidden border shadow-sm">
+                    </div>
+                    <div class="border-2 border-dashed border-slate-200 rounded-2xl p-4 text-center cursor-pointer hover:bg-blue-50/50 hover:border-blue-400 transition group" onclick="document.getElementById('pan_signature').click()">
+                        <i class="fas fa-pen-nib text-slate-400 mb-2 group-hover:text-blue-600 text-lg"></i>
+                        <p class="text-xs font-bold text-slate-600 group-hover:text-blue-700">Select Signature</p>
+                        <input type="file" id="pan_signature" accept="image/*" class="hidden" onchange="previewImage(this, 'sig_preview')">
+                        <img id="sig_preview" class="h-10 w-auto object-contain mx-auto mt-3 hidden border rounded-lg p-1 bg-white">
+                    </div>
+                </div>
+
+                <button type="submit" id="generateBtn" class="w-full bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-bold py-3.5 rounded-xl shadow-lg flex justify-center items-center gap-2 text-sm tracking-wide transition active:scale-[0.98]">
+                    <i class="fas fa-print"></i> Confirm &amp; Print (₹10)
+                </button>
+            </form>
         </div>
-        <div class="space-y-4">
-          <h4 class="text-xs font-bold text-violet-700 border-b border-violet-100 pb-2 mb-3 uppercase tracking-wider">Back Card Details</h4>
-          <div class="grid grid-cols-2 gap-4">
-            <div><label class="form-label">Maker</label><input type="text" id="rc_maker" required class="form-input uppercase"></div>
-            <div><label class="form-label">Model</label><input type="text" id="rc_model" required class="form-input uppercase"></div>
-          </div>
-          <div class="grid grid-cols-2 gap-4">
-            <div><label class="form-label">Color</label><input type="text" id="rc_color" required class="form-input uppercase"></div>
-            <div><label class="form-label">Weight (Kg)</label><input type="number" id="rc_weight" required class="form-input"></div>
-          </div>
-          <div class="grid grid-cols-2 gap-4">
-            <div><label class="form-label">Mfg Date (Mon/Yr)</label><input type="month" id="rc_mfg" required class="form-input"></div>
-            <div><label class="form-label">Financier</label><input type="text" id="rc_financier" class="form-input uppercase"></div>
-          </div>
-          <div><label class="form-label">Registration Authority</label><input type="text" id="rc_authority" required class="form-input uppercase"></div>
-        </div>
-        <div class="md:col-span-2 pt-4 border-t border-slate-100">
-          <button type="submit" id="rcSubmitBtn" 
-                  class="btn-premium w-full bg-gradient-to-r from-violet-600 to-violet-700 hover:from-violet-500 hover:to-violet-600 text-white font-semibold py-3.5 rounded-xl shadow-lg flex justify-center items-center gap-2.5">
-            <i class="fas fa-print"></i> Print & Download (₹10)
-          </button>
-        </div>
-      </form>
     </div>
-  </div>
 
-  <!-- FARMER MODAL -->
-  <div id="farmerIdModal" class="modal-container">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto animate-fade-up">
-      <div class="bg-gradient-to-r from-emerald-600 to-emerald-800 p-5 text-white flex justify-between items-center sticky top-0 z-10">
-        <h3 class="text-lg font-bold flex items-center gap-2"><i class="fas fa-tractor"></i> Farmer ID Card</h3>
-        <button onclick="closeModal('farmerIdModal')" class="bg-white/20 hover:bg-white/30 rounded-full w-8 h-8 flex items-center justify-center transition">✕</button>
-      </div>
-      <form id="farmerForm" onsubmit="handleFarmerSubmit(event)" class="p-7 grid grid-cols-1 md:grid-cols-12 gap-6">
-        <div class="md:col-span-4 flex flex-col items-center">
-          <label class="form-label mb-2 w-full text-center">Farmer Photo</label>
-          <div class="w-full border-2 border-dashed border-emerald-200 rounded-xl p-5 text-center cursor-pointer hover:bg-emerald-50/50 transition group h-60 flex flex-col justify-center items-center bg-slate-50"
-               onclick="document.getElementById('farmer_photo').click()">
-            <i class="fas fa-camera text-emerald-400 text-3xl mb-3 group-hover:text-emerald-600"></i>
-            <p class="text-sm font-semibold text-slate-600 group-hover:text-emerald-700">Click to Upload</p>
-            <input type="file" id="farmer_photo" accept="image/*" class="hidden" onchange="previewImage(this, 'farmer_photo_preview')">
-            <img id="farmer_photo_preview" class="h-28 w-28 object-cover mx-auto mt-3 rounded-xl hidden border-2 border-emerald-500 shadow-md">
-          </div>
+    <!-- RC MODAL -->
+    <div id="rcFormModal" class="modal-container" onclick="if(event.target===this) closeModal('rcFormModal')">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto custom-scroll animate-fade-up border border-slate-100">
+            <div class="bg-gradient-to-r from-slate-900 to-purple-900 p-6 text-white flex justify-between items-center sticky top-0 z-10">
+                <div>
+                    <h3 class="text-lg font-extrabold flex items-center gap-2.5"><i class="fas fa-car"></i> Vehicle RC Details</h3>
+                    <p class="text-purple-200 text-xs mt-0.5">Front &amp; Back PDF &bull; Fee: ₹10</p>
+                </div>
+                <button onclick="closeModal('rcFormModal')" class="bg-white/15 hover:bg-white/25 rounded-full w-9 h-9 flex items-center justify-center transition text-sm">✕</button>
+            </div>
+
+            <form id="rcForm" onsubmit="handleRcSubmit(event)" class="p-7 grid grid-cols-1 md:grid-cols-2 gap-7">
+                <div class="space-y-4">
+                    <h4 class="text-xs font-extrabold text-purple-700 border-b border-purple-100 pb-2 uppercase tracking-widest">Front Card Details</h4>
+                    <div><label class="form-label">Regn. No</label><input type="text" id="rc_regn_no" required class="form-input uppercase font-mono-num"></div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><label class="form-label">Date of Regn.</label><input type="date" id="rc_regn_date" required class="form-input"></div>
+                        <div><label class="form-label">Regn. Validity</label><input type="date" id="rc_regn_validity" required class="form-input"></div>
+                    </div>
+                    <div><label class="form-label">Chassis Number</label><input type="text" id="rc_chassis" required class="form-input uppercase font-mono-num"></div>
+                    <div><label class="form-label">Engine Number</label><input type="text" id="rc_engine" required class="form-input uppercase font-mono-num"></div>
+                    <div><label class="form-label">Owner Name</label><input type="text" id="rc_owner" required class="form-input uppercase"></div>
+                    <div><label class="form-label">Address</label><textarea id="rc_address" required rows="2" class="form-input uppercase"></textarea></div>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="text-xs font-extrabold text-purple-700 border-b border-purple-100 pb-2 uppercase tracking-widest">Back Card Details</h4>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><label class="form-label">Maker</label><input type="text" id="rc_maker" required class="form-input uppercase"></div>
+                        <div><label class="form-label">Model</label><input type="text" id="rc_model" required class="form-input uppercase"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><label class="form-label">Color</label><input type="text" id="rc_color" required class="form-input uppercase"></div>
+                        <div><label class="form-label">Weight (Kg)</label><input type="number" id="rc_weight" required class="form-input"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><label class="form-label">Mfg Date (Mon/Yr)</label><input type="month" id="rc_mfg" required class="form-input"></div>
+                        <div><label class="form-label">Financier</label><input type="text" id="rc_financier" class="form-input uppercase"></div>
+                    </div>
+                    <div><label class="form-label">Registration Authority</label><input type="text" id="rc_authority" required class="form-input uppercase"></div>
+                </div>
+
+                <div class="md:col-span-2 pt-3 border-t border-slate-100">
+                    <button type="submit" id="rcSubmitBtn" class="w-full bg-gradient-to-r from-purple-700 to-indigo-700 hover:from-purple-600 hover:to-indigo-600 text-white font-bold py-3.5 rounded-xl shadow-lg flex justify-center items-center gap-2 text-sm tracking-wide transition active:scale-[0.98]">
+                        <i class="fas fa-print"></i> Print &amp; Download (₹10)
+                    </button>
+                </div>
+            </form>
         </div>
-        <div class="md:col-span-8 grid grid-cols-2 gap-4">
-          <div class="col-span-2">
-            <label class="form-label text-emerald-800">Farmer ID Number</label>
-            <input type="text" id="farmer_id_num" required 
-                   class="w-full px-4 py-3 border-2 border-emerald-600 rounded-xl bg-emerald-700 text-white font-bold text-lg tracking-widest focus:ring-4 focus:ring-emerald-200 outline-none uppercase shadow-inner" 
-                   placeholder="MH-F-123456">
-          </div>
-          <div><label class="form-label">नाव (Marathi)</label><input type="text" id="farmer_name_mar" required class="form-input" placeholder="राजेश कुमार"></div>
-          <div><label class="form-label">Name (English)</label><input type="text" id="farmer_name_eng" required class="form-input uppercase" placeholder="RAJESH KUMAR"></div>
-          <div><label class="form-label">Date of Birth</label><input type="date" id="farmer_dob" required class="form-input"></div>
-          <div>
-            <label class="form-label">Gender</label>
-            <select id="farmer_gender" required class="form-input">
-              <option value="">Select</option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-            </select>
-          </div>
-          <div><label class="form-label">Mobile</label><input type="tel" id="farmer_mobile" pattern="[0-9]{10}" required class="form-input" placeholder="9876543210"></div>
-          <div><label class="form-label">Aadhaar No.</label><input type="text" id="farmer_aadhaar" pattern="[0-9]{12}" required class="form-input" placeholder="1234 5678 9012"></div>
-        </div>
-        <div class="md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-100 pt-5">
-          <div><label class="form-label">पत्ता (Address in Marathi)</label><textarea id="farmer_addr_mar" required rows="2" class="form-input"></textarea></div>
-          <div><label class="form-label">Address (English)</label><textarea id="farmer_addr_eng" required rows="2" class="form-input uppercase"></textarea></div>
-        </div>
-        <div class="md:col-span-12">
-          <button type="submit" id="farmerSubmitBtn" 
-                  class="btn-premium w-full bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-semibold py-3.5 rounded-xl shadow-lg flex justify-center items-center gap-2.5">
-            <i class="fas fa-print"></i> Print & Download (₹10)
-          </button>
-        </div>
-      </form>
     </div>
-  </div>
 
-  <!-- Scripts - deferred for performance -->
-  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <!-- FARMER ID MODAL -->
+    <div id="farmerIdModal" class="modal-container" onclick="if(event.target===this) closeModal('farmerIdModal')">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto custom-scroll animate-fade-up border border-slate-100">
+            <div class="bg-gradient-to-r from-slate-900 to-emerald-900 p-6 text-white flex justify-between items-center sticky top-0 z-10">
+                <div>
+                    <h3 class="text-lg font-extrabold flex items-center gap-2.5"><i class="fas fa-tractor"></i> Farmer ID Card</h3>
+                    <p class="text-emerald-200 text-xs mt-0.5">Bilingual Card PDF &bull; Fee: ₹10</p>
+                </div>
+                <button onclick="closeModal('farmerIdModal')" class="bg-white/15 hover:bg-white/25 rounded-full w-9 h-9 flex items-center justify-center transition text-sm">✕</button>
+            </div>
 
-  <script>
-    // Firebase Config
-    const firebaseConfig = {
-      apiKey: "AIzaSyAKEeuQkW8Ry-365dYos96Dzp0TlO_Upog",
-      authDomain: "bharat-suvidha-faeee.firebaseapp.com",
-      projectId: "bharat-suvidha-faeee",
-      storageBucket: "bharat-suvidha-faeee.firebasestorage.app",
-      messagingSenderId: "969934230576",
-      appId: "1:969934230576:web:8d2bbcf3e5cf3d689c09f5",
-      measurementId: "G-PNJ0DQ9EQJ"
-    };
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const db = firebase.firestore();
-    let currentUser = null;
+            <form id="farmerForm" onsubmit="handleFarmerSubmit(event)" class="p-7 grid grid-cols-1 md:grid-cols-12 gap-6">
+                <div class="md:col-span-4 flex flex-col">
+                    <label class="form-label mb-2 text-center">Farmer Photo</label>
+                    <div class="w-full border-2 border-dashed border-emerald-200 rounded-2xl p-4 text-center cursor-pointer hover:bg-emerald-50/50 hover:border-emerald-500 transition group h-64 flex flex-col justify-center items-center bg-slate-50" onclick="document.getElementById('farmer_photo').click()">
+                        <i class="fas fa-camera text-emerald-500 text-3xl mb-3 group-hover:scale-110 transition"></i>
+                        <p class="text-xs font-bold text-slate-600 group-hover:text-emerald-700">Click to Upload</p>
+                        <input type="file" id="farmer_photo" accept="image/*" class="hidden" onchange="previewImage(this, 'farmer_photo_preview')">
+                        <img id="farmer_photo_preview" class="h-32 w-32 object-cover mx-auto mt-3 rounded-xl hidden border-2 border-emerald-500 shadow-md">
+                    </div>
+                </div>
 
-    // UI Helpers
-    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-    function openPanForm() { document.getElementById('panFormModal').style.display = 'flex'; }
-    function openRcForm() { document.getElementById('rcFormModal').style.display = 'flex'; }
-    function openFarmerForm() { document.getElementById('farmerIdModal').style.display = 'flex'; }
+                <div class="md:col-span-8 grid grid-cols-2 gap-4">
+                    <div class="col-span-2">
+                        <label class="form-label text-emerald-800">Farmer ID Number</label>
+                        <input type="text" id="farmer_id_num" required class="w-full px-5 py-3 border-2 border-emerald-600 rounded-xl bg-emerald-800 text-white font-mono-num font-bold text-lg tracking-widest focus:ring-4 focus:ring-emerald-300 outline-none transition uppercase shadow-inner" placeholder="MH-F-123456">
+                    </div>
 
-    function previewImage(input, id) {
-      if (input.files?.[0]) {
-        const reader = new FileReader();
-        reader.onload = e => {
-          const img = document.getElementById(id);
-          img.src = e.target.result;
-          img.classList.remove('hidden');
+                    <div><label class="form-label">नाव (Marathi)</label><input type="text" id="farmer_name_mar" required class="form-input" placeholder="राजेश कुमार"></div>
+                    <div><label class="form-label">Name (English)</label><input type="text" id="farmer_name_eng" required class="form-input uppercase" placeholder="RAJESH KUMAR"></div>
+
+                    <div><label class="form-label">Date of Birth</label><input type="date" id="farmer_dob" required class="form-input"></div>
+                    <div>
+                        <label class="form-label">Gender</label>
+                        <select id="farmer_gender" required class="form-input">
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+
+                    <div><label class="form-label">Mobile</label><input type="tel" id="farmer_mobile" pattern="[0-9]{10}" required class="form-input font-mono-num" placeholder="9876543210"></div>
+                    <div><label class="form-label">Aadhaar No.</label><input type="text" id="farmer_aadhaar" pattern="[0-9]{12}" required class="form-input font-mono-num" placeholder="123456789012"></div>
+                </div>
+
+                <div class="md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-100 pt-4">
+                    <div><label class="form-label">पत्ता (Address in Marathi)</label><textarea id="farmer_addr_mar" required rows="2" class="form-input"></textarea></div>
+                    <div><label class="form-label">Address (English)</label><textarea id="farmer_addr_eng" required rows="2" class="form-input uppercase"></textarea></div>
+                </div>
+
+                <div class="md:col-span-12 pt-1">
+                    <button type="submit" id="farmerSubmitBtn" class="w-full bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-bold py-3.5 rounded-xl shadow-lg flex justify-center items-center gap-2 text-sm tracking-wide transition active:scale-[0.98]">
+                        <i class="fas fa-print"></i> Print &amp; Download (₹10)
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FIREBASE SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        // 1. FIREBASE CONFIG
+        const firebaseConfig = {
+            apiKey: "AIzaSyAKEeuQkW8Ry-365dYos96Dzp0TlO_Upog",
+            authDomain: "bharat-suvidha-faeee.firebaseapp.com",
+            projectId: "bharat-suvidha-faeee",
+            storageBucket: "bharat-suvidha-faeee.firebasestorage.app",
+            messagingSenderId: "969934230576",
+            appId: "1:969934230576:web:8d2bbcf3e5cf3d689c09f5",
+            measurementId: "G-PNJ0DQ9EQJ"
         };
-        reader.readAsDataURL(input.files[0]);
-      }
-    }
 
-    // Auth
-    async function handleLogin(e) {
-      e.preventDefault();
-      const btn = document.getElementById('loginBtn');
-      const errorBox = document.getElementById('loginError');
-      btn.innerHTML = '<span class="loader"></span>';
-      errorBox.classList.add('hidden');
-      try {
-        await auth.signInWithEmailAndPassword(
-          document.getElementById('userid').value,
-          document.getElementById('password').value
-        );
-      } catch (error) {
-        btn.innerHTML = 'Secure Login <i class="fas fa-arrow-right text-sm"></i>';
-        errorBox.innerText = "Error: " + error.code;
-        errorBox.classList.remove('hidden');
-      }
-    }
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        let currentUser = null;
 
-    auth.onAuthStateChanged(async (user) => {
-      if (user) {
-        currentUser = user;
-        document.getElementById('loginGate').style.display = 'none';
-        document.getElementById('dashboard').style.display = 'block';
-        document.getElementById('welcomeUser').innerText = user.email;
-        loadWallet(user);
-      } else {
-        currentUser = null;
-        document.getElementById('loginGate').style.display = 'flex';
-        document.getElementById('dashboard').style.display = 'none';
-      }
-    });
-
-    async function loadWallet(user) {
-      const walletRef = db.collection('users').doc(user.uid);
-      try {
-        const doc = await walletRef.get();
-        if (doc.exists) {
-          updateWalletUI(doc.data().balance);
-        } else {
-          await walletRef.set({ email: user.email, balance: 0 });
-          updateWalletUI(0);
+        // --- SPEED: IMAGE CACHE ---
+        const imageCache = new Map();
+        function loadImage(url) {
+            if (imageCache.has(url)) return Promise.resolve(imageCache.get(url));
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => {
+                    imageCache.set(url, img);
+                    resolve(img);
+                };
+                img.onerror = () => reject(new Error("Img Error: " + url));
+                img.src = url;
+            });
         }
-      } catch (e) { console.error(e); }
-    }
 
-    function updateWalletUI(amount) {
-      const el = document.getElementById('walletBalance');
-      el.innerText = "₹ " + parseFloat(amount || 0).toFixed(2);
-      el.classList.toggle("text-emerald-400", amount > 50);
-    }
-
-    function addMoney() {
-      if (!currentUser) return;
-      let amount = prompt("Enter amount (e.g. 100):");
-      if (!amount || amount < 1) return;
-      const options = {
-        key: "rzp_live_RyxBU2CVQ5QLdp",
-        amount: amount * 100,
-        currency: "INR",
-        name: "Bharat Suvidha",
-        description: "Wallet Recharge",
-        handler: async function (response) {
-          const walletRef = db.collection('users').doc(currentUser.uid);
-          const doc = await walletRef.get();
-          const newBal = (doc.data().balance || 0) + parseInt(amount);
-          await walletRef.update({ balance: newBal });
-          updateWalletUI(newBal);
-          alert("Success! Balance Updated.");
-        },
-        theme: { color: "#2563eb" }
-      };
-      if (typeof Razorpay !== 'undefined') new Razorpay(options).open();
-      else alert("Payment gateway blocked.");
-    }
-
-    // Shared debit
-    async function debitWallet(amount, btnId, originalText) {
-      const btn = document.getElementById(btnId);
-      btn.innerHTML = '<span class="loader"></span> Processing...';
-      btn.disabled = true;
-      const walletRef = db.collection('users').doc(currentUser.uid);
-      try {
-        const doc = await walletRef.get();
-        const currentBal = doc.data().balance || 0;
-        if (currentBal < amount) {
-          alert(`Insufficient Balance! You need ₹${amount}.`);
-          btn.innerHTML = originalText;
-          btn.disabled = false;
-          return false;
+        // Non-blocking preload of PDF templates once dashboard opens
+        function preloadTemplates() {
+            ['vehicle.jpg', 'farmerid.jpg', '1000067800.jpg'].forEach(src => {
+                loadImage(src).catch(() => {});
+            });
         }
-        const newBal = currentBal - amount;
-        await walletRef.update({ balance: newBal });
-        updateWalletUI(newBal);
-        return true;
-      } catch (error) {
-        console.error(error);
-        alert("Transaction Error: " + error.message);
-        btn.innerHTML = originalText;
-        btn.disabled = false;
-        return false;
-      }
-    }
 
-    // Submit handlers
-    async function handleRcSubmit(e) {
-      e.preventDefault();
-      const success = await debitWallet(10, 'rcSubmitBtn', '<i class="fas fa-print"></i> Print & Download (₹10)');
-      if (success) {
-        await generateRcPdf();
-        document.getElementById('rcSubmitBtn').innerHTML = '<i class="fas fa-print"></i> Print & Download (₹10)';
-        document.getElementById('rcSubmitBtn').disabled = false;
-        closeModal('rcFormModal');
-        alert("Success! RC PDF Generated.");
-      }
-    }
+        // --- CLASSY TOAST NOTIFICATIONS ---
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `<i class="fas ${icon}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 3200);
+        }
 
-    async function handleFarmerSubmit(e) {
-      e.preventDefault();
-      const success = await debitWallet(10, 'farmerSubmitBtn', '<i class="fas fa-print"></i> Print & Download (₹10)');
-      if (success) {
-        await generateFarmerPdf();
-        document.getElementById('farmerSubmitBtn').innerHTML = '<i class="fas fa-print"></i> Print & Download (₹10)';
-        document.getElementById('farmerSubmitBtn').disabled = false;
-        closeModal('farmerIdModal');
-        alert("Success! Farmer ID Generated.");
-      }
-    }
+        // --- UI HELPERS ---
+        function closeModal(modalId) { document.getElementById(modalId).style.display = 'none'; }
+        function openPanForm() { document.getElementById('panFormModal').style.display = 'flex'; }
+        function openRcForm() { document.getElementById('rcFormModal').style.display = 'flex'; }
+        function openFarmerForm() { document.getElementById('farmerIdModal').style.display = 'flex'; }
 
-    async function handlePanSubmit(e) {
-      e.preventDefault();
-      const success = await debitWallet(10, 'generateBtn', '<i class="fas fa-print"></i> Confirm & Print (₹10)');
-      if (success) {
-        await generatePanPdf();
-        document.getElementById('generateBtn').innerHTML = '<i class="fas fa-print"></i> Confirm & Print (₹10)';
-        document.getElementById('generateBtn').disabled = false;
-        closeModal('panFormModal');
-        alert("Success! PAN PDF Generated.");
-      }
-    }
+        // Close any open modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['panFormModal', 'rcFormModal', 'farmerIdModal'].forEach(closeModal);
+            }
+        });
 
-    // PDF Generators (same logic, cleaner)
-    async function generateRcPdf() {
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF('p', 'mm', 'a4');
-      try {
-        const bg = await loadImage('vehicle.jpg');
-        doc.addImage(bg, 'JPEG', 0, 0, 210, 297);
-      } catch (e) {
-        console.warn("vehicle.jpg not found");
-        doc.text("RC Template Missing", 10, 10);
-      }
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(9);
-      doc.text(document.getElementById('rc_regn_no').value.toUpperCase(), 40, 30);
-      doc.text(document.getElementById('rc_regn_date').value, 40, 38);
-      doc.text(document.getElementById('rc_chassis').value.toUpperCase(), 40, 46);
-      doc.text(document.getElementById('rc_owner').value.toUpperCase(), 40, 54);
-      doc.text(document.getElementById('rc_address').value.toUpperCase(), 40, 62, { maxWidth: 50 });
-      doc.text(document.getElementById('rc_maker').value.toUpperCase(), 130, 30);
-      doc.text(document.getElementById('rc_model').value.toUpperCase(), 130, 38);
-      doc.text(document.getElementById('rc_color').value.toUpperCase(), 130, 46);
-      doc.text(document.getElementById('rc_weight').value, 130, 54);
-      doc.text(document.getElementById('rc_financier').value.toUpperCase(), 130, 62);
-      doc.save("RC_" + document.getElementById('rc_regn_no').value + ".pdf");
-    }
+        function previewImage(input, id) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = document.getElementById(id);
+                    img.src = e.target.result;
+                    img.classList.remove('hidden');
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
 
-    async function generateFarmerPdf() {
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF('p', 'mm', 'a4');
-      try {
-        const bg = await loadImage('farmerid.jpg');
-        doc.addImage(bg, 'JPEG', 0, 0, 210, 297);
-      } catch (e) {
-        console.warn("farmerid.jpg not found");
-      }
-      doc.setFont("helvetica", "bold");
-      doc.setTextColor(0, 0, 0);
-      doc.setFontSize(10);
-      const photo = document.getElementById('farmer_photo_preview').src;
-      if (photo.startsWith('data:')) {
-        doc.addImage(photo, 'JPEG', 15, 25, 25, 30);
-      }
-      doc.text(document.getElementById('farmer_name_eng').value.toUpperCase(), 50, 30);
-      doc.text(document.getElementById('farmer_name_mar').value, 50, 36);
-      doc.text("DOB: " + document.getElementById('farmer_dob').value, 50, 42);
-      doc.text("Mobile: " + document.getElementById('farmer_mobile').value, 50, 48);
-      doc.setTextColor(255, 255, 255);
-      doc.setFontSize(12);
-      doc.text(document.getElementById('farmer_id_num').value.toUpperCase(), 15, 75);
-      doc.save("FarmerID_" + document.getElementById('farmer_id_num').value + ".pdf");
-    }
+        // --- AUTH & WALLET ---
+        async function handleLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            const errorBox = document.getElementById('loginError');
+            btn.innerHTML = '<span class="loader"></span>';
+            btn.disabled = true;
+            errorBox.classList.add('hidden');
+            try {
+                await auth.signInWithEmailAndPassword(
+                    document.getElementById('userid').value.trim(),
+                    document.getElementById('password').value
+                );
+            } catch (error) {
+                btn.innerHTML = 'SECURE LOGIN <i class="fas fa-arrow-right text-xs"></i>';
+                btn.disabled = false;
+                errorBox.innerText = "Error: " + error.code;
+                errorBox.classList.remove('hidden');
+            }
+        }
 
-    async function generatePanPdf() {
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF('p', 'mm', 'a4');
-      try {
-        const bg = await loadImage('1000067800.jpg');
-        doc.addImage(bg, 'JPEG', 0, 0, 210, 297);
-      } catch (e) { console.warn("pan bg missing"); }
-      const name = document.getElementById('pan_name').value.toUpperCase();
-      const fname = document.getElementById('pan_fname').value.toUpperCase();
-      const dob = document.getElementById('pan_dob').value.split('-').reverse().join('/');
-      const pan = document.getElementById('pan_number').value.toUpperCase();
-      const photo = document.getElementById('photo_preview').src;
-      const sig = document.getElementById('sig_preview').src;
-      doc.setFont("helvetica", "bold");
-      doc.setTextColor(0, 0, 0);
-      doc.setFontSize(11);
-      doc.text(pan, 75, 50);
-      doc.setFontSize(10);
-      doc.text(name, 65, 75);
-      doc.text(fname, 65, 90);
-      doc.text(dob, 65, 105);
-      if (photo.startsWith('data:')) doc.addImage(photo, 'JPEG', 20, 139, 25, 30);
-      if (sig.startsWith('data:')) doc.addImage(sig, 'PNG', 70, 140, 40, 10);
-      doc.setFontSize(6);
-      doc.text(name, 29, 262);
-      doc.text(fname, 29, 268);
-      doc.text(dob, 29, 277);
-      doc.setFontSize(8);
-      doc.text(pan, 51, 251);
-      if (photo.startsWith('data:')) doc.addImage(photo, 'JPEG', 30, 244, 12, 13);
-      if (sig.startsWith('data:')) doc.addImage(sig, 'PNG', 56, 272, 20, 5);
-      doc.save(name + "_PAN.pdf");
-    }
+        auth.onAuthStateChanged(async (user) => {
+            if (user) {
+                currentUser = user;
+                document.getElementById('loginGate').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                document.getElementById('welcomeUser').innerText = user.email;
+                loadWallet(user);
+                preloadTemplates();
+            } else {
+                currentUser = null;
+                document.getElementById('loginGate').style.display = 'flex';
+                document.getElementById('dashboard').style.display = 'none';
+            }
+        });
 
-    function loadImage(url) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error("Img Error"));
-        img.src = url;
-      });
-    }
+        async function loadWallet(user) {
+            const walletRef = db.collection('users').doc(user.uid);
+            try {
+                const doc = await walletRef.get();
+                if (doc.exists) {
+                    updateWalletUI(doc.data().balance);
+                } else {
+                    await walletRef.set({ email: user.email, balance: 0 });
+                    updateWalletUI(0);
+                }
+            } catch (e) { console.error(e); }
+        }
 
-    window.logout = function () {
-      auth.signOut().then(() => location.reload());
-    };
-  </script>
+        function updateWalletUI(amount) {
+            const el = document.getElementById('walletBalance');
+            el.innerText = "₹ " + parseFloat(amount || 0).toFixed(2);
+            el.classList.toggle("text-emerald-400", amount > 50);
+        }
+
+        function addMoney() {
+            if (!currentUser) return;
+            const amount = prompt("Enter amount to add (e.g. 100):");
+            const num = parseInt(amount, 10);
+            if (!num || num < 1) return;
+
+            const options = {
+                key: "rzp_live_RyxBU2CVQ5QLdp",
+                amount: num * 100,
+                currency: "INR",
+                name: "Bharat Suvidha",
+                description: "Wallet Recharge",
+                handler: async function () {
+                    const walletRef = db.collection('users').doc(currentUser.uid);
+                    const doc = await walletRef.get();
+                    const newBal = (doc.data().balance || 0) + num;
+                    await walletRef.update({ balance: newBal });
+                    updateWalletUI(newBal);
+                    showToast(`Wallet topped up with ₹${num}!`, 'success');
+                },
+                theme: { color: "#0f172a" }
+            };
+            if (typeof Razorpay !== 'undefined') new Razorpay(options).open();
+            else showToast("Payment gateway failed to load.", 'error');
+        }
+
+        // --- SHARED WALLET DEBIT LOGIC ---
+        async function debitWallet(amount, btnId, originalText) {
+            const btn = document.getElementById(btnId);
+            btn.innerHTML = '<span class="loader"></span> Processing...';
+            btn.disabled = true;
+
+            const walletRef = db.collection('users').doc(currentUser.uid);
+            try {
+                const doc = await walletRef.get();
+                const currentBal = doc.data().balance || 0;
+
+                if (currentBal < amount) {
+                    showToast(`Insufficient balance! You need ₹${amount}.`, 'error');
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    return false;
+                }
+
+                const newBal = currentBal - amount;
+                await walletRef.update({ balance: newBal });
+                updateWalletUI(newBal);
+                return true;
+            } catch (error) {
+                console.error(error);
+                showToast("Transaction Error: " + error.message, 'error');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                return false;
+            }
+        }
+
+        // --- FORM SUBMIT HANDLERS ---
+        async function handleRcSubmit(e) {
+            e.preventDefault();
+            const label = '<i class="fas fa-print"></i> Print &amp; Download (₹10)';
+            if (await debitWallet(10, 'rcSubmitBtn', label)) {
+                await generateRcPdf();
+                document.getElementById('rcSubmitBtn').innerHTML = label;
+                document.getElementById('rcSubmitBtn').disabled = false;
+                closeModal('rcFormModal');
+                showToast("RC PDF generated & downloaded!", 'success');
+            }
+        }
+
+        async function handleFarmerSubmit(e) {
+            e.preventDefault();
+            const label = '<i class="fas fa-print"></i> Print &amp; Download (₹10)';
+            if (await debitWallet(10, 'farmerSubmitBtn', label)) {
+                await generateFarmerPdf();
+                document.getElementById('farmerSubmitBtn').innerHTML = label;
+                document.getElementById('farmerSubmitBtn').disabled = false;
+                closeModal('farmerIdModal');
+                showToast("Farmer ID PDF generated & downloaded!", 'success');
+            }
+        }
+
+        async function handlePanSubmit(e) {
+            e.preventDefault();
+            const label = '<i class="fas fa-print"></i> Confirm &amp; Print (₹10)';
+            if (await debitWallet(10, 'generateBtn', label)) {
+                await generatePanPdf();
+                document.getElementById('generateBtn').innerHTML = label;
+                document.getElementById('generateBtn').disabled = false;
+                closeModal('panFormModal');
+                showToast("PAN PDF generated & downloaded!", 'success');
+            }
+        }
+
+        // --- PDF GENERATORS ---
+        async function generateRcPdf() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('p', 'mm', 'a4');
+            try {
+                const bg = await loadImage('vehicle.jpg');
+                doc.addImage(bg, 'JPEG', 0, 0, 210, 297);
+            } catch (e) {
+                console.warn("vehicle.jpg not found");
+                doc.text("RC Template Missing", 10, 10);
+            }
+
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(9);
+
+            // FRONT
+            doc.text(document.getElementById('rc_regn_no').value.toUpperCase(), 40, 30);
+            doc.text(document.getElementById('rc_regn_date').value, 40, 38);
+            doc.text(document.getElementById('rc_chassis').value.toUpperCase(), 40, 46);
+            doc.text(document.getElementById('rc_owner').value.toUpperCase(), 40, 54);
+            doc.text(document.getElementById('rc_address').value.toUpperCase(), 40, 62, { maxWidth: 50 });
+
+            // BACK
+            doc.text(document.getElementById('rc_maker').value.toUpperCase(), 130, 30);
+            doc.text(document.getElementById('rc_model').value.toUpperCase(), 130, 38);
+            doc.text(document.getElementById('rc_color').value.toUpperCase(), 130, 46);
+            doc.text(document.getElementById('rc_weight').value, 130, 54);
+            doc.text(document.getElementById('rc_financier').value.toUpperCase(), 130, 62);
+
+            doc.save("RC_" + document.getElementById('rc_regn_no').value + ".pdf");
+        }
+
+        async function generateFarmerPdf() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('p', 'mm', 'a4');
+            try {
+                const bg = await loadImage('farmerid.jpg');
+                doc.addImage(bg, 'JPEG', 0, 0, 210, 297);
+            } catch (e) { console.warn("farmerid.jpg not found"); }
+
+            doc.setFont("helvetica", "bold");
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(10);
+
+            const photo = document.getElementById('farmer_photo_preview').src;
+            if (photo.startsWith('data:')) doc.addImage(photo, 'JPEG', 15, 25, 25, 30);
+
+            doc.text(document.getElementById('farmer_name_eng').value.toUpperCase(), 50, 30);
+            doc.text(document.getElementById('farmer_name_mar').value, 50, 36);
+            doc.text("DOB: " + document.getElementById('farmer_dob').value, 50, 42);
+            doc.text("Mobile: " + document.getElementById('farmer_mobile').value, 50, 48);
+
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(12);
+            doc.text(document.getElementById('farmer_id_num').value.toUpperCase(), 15, 75);
+
+            doc.save("FarmerID_" + document.getElementById('farmer_id_num').value + ".pdf");
+        }
+
+        async function generatePanPdf() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('p', 'mm', 'a4');
+            try {
+                const bg = await loadImage('1000067800.jpg');
+                doc.addImage(bg, 'JPEG', 0, 0, 210, 297);
+            } catch (e) { console.warn("pan bg missing"); }
+
+            const name = document.getElementById('pan_name').value.toUpperCase();
+            const fname = document.getElementById('pan_fname').value.toUpperCase();
+            const dob = document.getElementById('pan_dob').value.split('-').reverse().join('/');
+            const pan = document.getElementById('pan_number').value.toUpperCase();
+            const photo = document.getElementById('photo_preview').src;
+            const sig = document.getElementById('sig_preview').src;
+
+            doc.setFont("helvetica", "bold");
+            doc.setTextColor(0, 0, 0);
+
+            doc.setFontSize(11);
+            doc.text(pan, 75, 50);
+            doc.setFontSize(10);
+            doc.text(name, 65, 75);
+            doc.text(fname, 65, 90);
+            doc.text(dob, 65, 105);
+
+            if (photo.startsWith('data:')) doc.addImage(photo, 'JPEG', 20, 139, 25, 30);
+            if (sig.startsWith('data:')) doc.addImage(sig, 'PNG', 70, 140, 40, 10);
+
+            doc.setFontSize(6);
+            doc.text(name, 29, 262);
+            doc.text(fname, 29, 268);
+            doc.text(dob, 29, 277);
+            doc.setFontSize(8);
+            doc.text(pan, 51, 251);
+
+            if (photo.startsWith('data:')) doc.addImage(photo, 'JPEG', 30, 244, 12, 13);
+            if (sig.startsWith('data:')) doc.addImage(sig, 'PNG', 56, 272, 20, 5);
+
+            doc.save(name + "_PAN.pdf");
+        }
+
+        window.logout = function() {
+            auth.signOut().then(() => location.reload());
+        };
+    </script>
 </body>
 </html>
